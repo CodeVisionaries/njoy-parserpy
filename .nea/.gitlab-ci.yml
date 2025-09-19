@@ -1,0 +1,31 @@
+variables:
+  GET_SOURCES_ATTEMPTS: 3
+  DEBIAN_FRONTEND: noninteractive
+
+
+stages:
+  - test
+
+
+.apt_install: &APT_INSTALL |
+  sed -i 's|http://archive.ubuntu.com|http://debmirror.nea.fr:9999/archive.ubuntu.com|g'  /etc/apt/sources.list.d/ubuntu.sources
+  sed -i 's|http://security.ubuntu.com|http://debmirror.nea.fr:9999/security.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources
+  apt-get update -o Acquire::ForceIPv4=true
+  apt-get install -y --no-install-recommends python3 python3-lark
+
+
+
+.test_linux_template:
+  stage: test
+  before_script:
+    - *APT_INSTALL
+  script:
+    - export PYTHONPATH=$PWD
+    - python3 scripts/validate.py test_decks/input_simple
+  tags:
+    - podman
+
+
+test_ubuntu24:
+  extends: .test_linux_template
+  image: ubuntu:24.04
