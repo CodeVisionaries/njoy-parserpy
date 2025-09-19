@@ -1,0 +1,13 @@
+-- a comment
+moder
+ 20 -21/
+-- another comment
+broadr
+ -21 -22 -23/
+ 1050 3 0 1 0/
+ .005/
+ 300. 900. 2100./
+ 0/
+moder
+-21 30
+stop
