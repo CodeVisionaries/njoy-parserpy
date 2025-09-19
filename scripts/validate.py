@@ -1,7 +1,8 @@
 import argparse as ap
 from pathlib import Path
+import sys
 
-from ndc.parser import njoy_parser
+from ndc.validate import validate_content
 
 
 def main():
@@ -10,12 +11,13 @@ def main():
     args = arg_parser.parse_args()
 
     file_content = Path(args.file).read_text()
-    try:
-        njoy_parser.parse(file_content)
+    is_valid, msg = validate_content(file_content)
+    if is_valid:
         print("The input deck is valid.")
-    except Exception as e:
+    else:
         print("Validation failed. Error:")
-        print(e)
+        print(msg)
+        sys.exit(1)
 
 
 if __name__ == '__main__':
