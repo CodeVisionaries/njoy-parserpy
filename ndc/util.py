@@ -20,6 +20,5 @@ def check_text_is_safe(text: str) -> bool:
         if not allowed_pattern.match(line.strip()):
             not_allowed_lines.append(line.strip())
 
-    print(not_allowed_lines)
     is_safe = len(not_allowed_lines) == 0
     return is_safe

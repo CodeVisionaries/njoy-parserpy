@@ -1,6 +1,4 @@
-from typing import Callable, Any
-
-from .base import BaseParser, LineIter
+from .base import BaseParser, LineIter, parse_card
 from ..models.broadr import (
     BroadrCard1,
     BroadrCard2,
@@ -10,16 +8,6 @@ from ..models.broadr import (
     BroadrModel,
 )
 from ..util import split_line, get_with_check
-
-
-def _parse_card(iterator: LineIter, func: Callable[[list], Any]) -> Any:
-    card = None
-    for line in iterator:
-        raw = split_line(line)
-        if card is None:
-            card = func(raw)
-            break
-    return card
 
 
 def _card1(raw: list) -> BroadrCard1:
@@ -68,7 +56,7 @@ class BroadrParser(BaseParser):
             "card5": _card5,
         }
         for k, v in cards.items():
-            cards[k] = _parse_card(line_iter, v)
+            cards[k] = parse_card(line_iter, v)
 
         assert (
             len(cards["card4"].temp2) == cards["card2"].ntemp2

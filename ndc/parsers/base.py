@@ -1,4 +1,6 @@
-from typing import Callable
+from typing import Any, Callable
+
+from ..util import split_line
 
 
 class LineIter:
@@ -14,6 +16,7 @@ class LineIter:
             line = line.strip()
 
             # remove anything after the '/' in the line
+            # BUG: this should ignore backslashes enclosed by single quotes
             line_end_index = line.find("/")
             line = line[:line_end_index] if line_end_index >= 0 else line
 
@@ -29,6 +32,12 @@ class LineIter:
 
     def __iter__(self):
         return self
+
+
+def parse_card(iterator: LineIter, func: Callable[[list], Any]) -> Any:
+    line = next(iterator)
+    raw = split_line(line)
+    return func(raw)
 
 
 class BaseParser:
