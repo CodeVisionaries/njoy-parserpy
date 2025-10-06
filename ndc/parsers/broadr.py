@@ -70,5 +70,9 @@ class BroadrParser(BaseParser):
         for k, v in cards.items():
             cards[k] = _parse_card(line_iter, v)
 
+        assert (
+            len(cards["card4"].temp2) == cards["card2"].ntemp2
+        ), f"Got {len(cards['card4'].temp2)} temps in card4, but expected {cards['card2'].ntemp2} from card2"
+
         self.data = BroadrModel(**cards)
         return self.data.model_dump()
