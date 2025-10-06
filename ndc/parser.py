@@ -1,13 +1,13 @@
 import re
 
-from .parsers import BaseParser, ModerParser, BroadrParser, UnresrParser
+from .parsers import BaseParser, ModerParser, BroadrParser, UnresrParser, ReconrParser
 
 
 def create_module_parsers(cb=None):
     return {
         "moder": ModerParser(callback=cb),
         "acer": BaseParser(callback=cb),
-        "reconr": BaseParser(callback=cb),
+        "reconr": ReconrParser(callback=cb),
         "broadr": BroadrParser(callback=cb),
         "thermr": BaseParser(callback=cb),
         "groupr": BaseParser(callback=cb),

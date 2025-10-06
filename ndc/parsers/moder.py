@@ -1,28 +1,15 @@
-from .base import BaseParser, LineIter
+from .base import BaseParser, LineIter, parse_card
 from ..models.moder import ModerCard1, ModerCard2, ModerCard3, ModerModel
 from ..util import split_line
 
 
-def _parse_card1(iterator: LineIter) -> ModerCard1:
-    card1 = None
-    for line in iterator:
-        raw = split_line(line)
-        if card1 is None:
-            assert len(raw) == 2, f"{raw}"
-            card1 = ModerCard1(nin=int(raw[0]), nout=int(raw[1]))
-            break
-    return card1
+def _card1(raw: list) -> ModerCard1:
+    assert len(raw) == 2, f"{raw}"
+    return ModerCard1(nin=int(raw[0]), nout=int(raw[1]))
 
 
-def _parse_card2(iterator: LineIter) -> ModerCard2:
-    card2 = None
-    for line in iterator:
-        raw = split_line(line)
-        if card2 is None:
-            raw = split_line(line)
-            card2 = ModerCard2(tapeid=" ".join(raw) if raw else None)
-            break
-    return card2
+def _card2(raw: list) -> ModerCard2:
+    return ModerCard2(tapeid=" ".join(raw) if raw else None)
 
 
 def _parse_card3(iterator: LineIter) -> ModerCard3:
@@ -50,11 +37,11 @@ class ModerParser(BaseParser):
         """
 
         line_iter = LineIter(content)
-        card1 = _parse_card1(line_iter)
+        card1 = parse_card(line_iter, _card1)
         card2 = None
         card3 = None
         if 1 <= abs(card1.nin) <= 19:
-            card2 = _parse_card2(line_iter)
+            card2 = parse_card(line_iter, _card2)
             card3 = _parse_card3(line_iter)
 
         self.data = ModerModel(card1=card1, card2=card2, card3=card3)

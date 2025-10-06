@@ -1,6 +1,4 @@
-from typing import Callable, Any
-
-from .base import BaseParser, LineIter
+from .base import BaseParser, LineIter, parse_card
 from ..models.unresr import (
     UnresrCard1,
     UnresrCard2,
@@ -9,16 +7,6 @@ from ..models.unresr import (
     UnresrModel,
 )
 from ..util import split_line, get_with_check
-
-
-def _parse_card(iterator: LineIter, func: Callable[[list], Any]) -> Any:
-    card = None
-    for line in iterator:
-        raw = split_line(line)
-        if card is None:
-            card = func(raw)
-            break
-    return card
 
 
 def _card1(raw: list) -> UnresrCard1:
@@ -55,7 +43,7 @@ class UnresrParser(BaseParser):
             "card4": _card4,
         }
         for k, v in cards.items():
-            cards[k] = _parse_card(line_iter, v)
+            cards[k] = parse_card(line_iter, v)
 
         assert (
             len(cards["card3"].temp) == cards["card2"].ntemp
