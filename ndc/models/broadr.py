@@ -41,16 +41,31 @@ class BroadrCard1(BaseModel):
 
 
 class BroadrCard2(BaseModel):
-    tapeid: str | None
+    mat1: int
+    ntemp2: int = Field(default=1)
+    istart: int = Field(default=0)
+    istrap: int = Field(default=0)
+    temp1: float = Field(default=0.0)
 
 
 class BroadrCard3(BaseModel):
-    items: list[tuple[int, int]] | None
+    errthn: float
+    thnmax: float = Field(default=0.0)
+    errmax: float = Field(default_factory=lambda data: data["errthn"] * 10)
+    errint: float = Field(default_factory=lambda data: data["errthn"] / 20000)
+
+
+class BroadrCard4(BaseModel):
+    temp2: list[float]
+
+
+class BroadrCard5(BaseModel):
+    mat1: int
 
 
 class BroadrModel(BaseModel):
     card1: BroadrCard1
-    card2: BroadrCard2 | None
-    card3: BroadrCard3 | None
-    card4: BroadrCard4 | None
-    card5: BroadrCard5 | None
+    card2: BroadrCard2
+    card3: BroadrCard3
+    card4: BroadrCard4
+    card5: BroadrCard5
