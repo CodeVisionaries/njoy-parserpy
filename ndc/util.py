@@ -5,6 +5,13 @@ def split_line(line: str, sep=" ") -> list[str]:
     return [x.strip() for x in line.split(sep) if x]
 
 
+def get_with_check(items: list, index: int, tcast=str, default=-1) -> str | float | int:
+    if len(items) > index:
+        return tcast(items[index])
+    else:
+        return default
+
+
 def check_text_is_safe(text: str) -> bool:
     allowed_pattern = re.compile(r"^[a-zA-Z0-9_ \/,.-]*$")
 
