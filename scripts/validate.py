@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 
 from ndc.validate import validate_content
+from ndc.util import check_text_is_safe
 
 
 def main():
@@ -12,6 +13,7 @@ def main():
 
     file_content = Path(args.file).read_text()
     is_valid, msg = validate_content(file_content)
+    msg = ""
     if is_valid:
         print("The input deck is valid.")
     else:
