@@ -1,6 +1,13 @@
 import re
 
-from .parsers import BaseParser, ModerParser, BroadrParser, UnresrParser, ReconrParser
+from .parsers import (
+    BaseParser,
+    ModerParser,
+    BroadrParser,
+    UnresrParser,
+    ReconrParser,
+    HeatrParser,
+)
 
 
 def create_module_parsers(cb=None):
@@ -13,7 +20,7 @@ def create_module_parsers(cb=None):
         "groupr": BaseParser(callback=cb),
         "errorr": BaseParser(callback=cb),
         "viewr": BaseParser(callback=cb),
-        "heatr": BaseParser(callback=cb),
+        "heatr": HeatrParser(callback=cb),
         "gaspr": BaseParser(callback=cb),
         "wimsr": BaseParser(callback=cb),
         "unresr": UnresrParser(callback=cb),
