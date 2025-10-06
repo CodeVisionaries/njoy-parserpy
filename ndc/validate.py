@@ -1,10 +1,12 @@
-from .parser import njoy_parser
+from .parser import Parser
 
 
 def validate_content(content: str) -> tuple[bool, str]:
     try:
-        njoy_parser.parse(content)
-        return True, ""
+        sections = Parser().parse(content)
+        if len(sections) > 0:
+            return True, ""
+        return False, "No modules found"
     except Exception as e:
         print("Validation failed. Error:")
         return False, str(e)

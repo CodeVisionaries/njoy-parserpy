@@ -1,1 +1,1 @@
-lark
+pydantic>2
