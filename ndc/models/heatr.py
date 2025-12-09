@@ -62,12 +62,37 @@ class HeatrCard2(BaseModel):
     matd: int
     npk: int = Field(default=0)
     nqa: int = Field(default=0)
-    ntemp: int = Field(default=0)
+    # default is actually 0, but sets it to 100 if ntemp=0
+    # for clarity we make this default explicit
+    ntemp: int = Field(default=100)
     local: int = Field(default=0)
     iprint: int = Field(default=0)
     edbreak: float = Field(default=0.0)
 
 
+
+class HeatrCard3(BaseModel):
+    # mts for partial kermas
+    mtk: list[int]
+
+
+class HeatrCard4(BaseModel):
+    # mts for q values
+    mta: list[int]
+
+
+class HeatrCard5(BaseModel):
+    # q values
+    qa: list[float]
+
+
+class HeatrCard5a(BaseModel):
+    qbar: list[float]
+
 class HeatrModel(BaseModel):
     card1: HeatrCard1
     card2: HeatrCard2
+    card3: HeatrCard3
+    card4: HeatrCard4
+    card5: HeatrCard5
+    card5a: HeatrCard5a

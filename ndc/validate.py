@@ -8,5 +8,5 @@ def validate_content(content: str) -> tuple[bool, str]:
             return True, ""
         return False, "No modules found"
     except Exception as e:
-        print("Validation failed. Error:")
+        print(f"Validation failed. Error: {e}")
         return False, str(e)
